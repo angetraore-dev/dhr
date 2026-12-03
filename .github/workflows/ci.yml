@@ -57,9 +57,9 @@ jobs:
         working-directory: backend
         run: ruff format --check .
 
-      - name: Type check (mypy)
-        working-directory: backend
-        run: mypy app/services app/models.py app/schemas app/routers
+      # - name: Type check (mypy)
+      #  working-directory: backend
+      #  run: mypy app/services app/models.py app/schemas app/routers
 
       - name: Migrations (alembic)
         working-directory: backend

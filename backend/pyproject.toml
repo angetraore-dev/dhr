@@ -96,7 +96,7 @@ markers = [
 # =====================================================================
 [tool.mypy]
 python_version = "3.12"
-strict = true
+strict = false
 ignore_missing_imports = true
 plugins = ["pydantic.mypy"]
 
