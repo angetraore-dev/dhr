@@ -1,6 +1,7 @@
 // Parametres.tsx
 import { useState } from 'react'
-import { Eye, EyeOff, Copy, Trash2, Save } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Eye, EyeOff, Copy, Trash2, Save, LogOut } from 'lucide-react'
 import { toast } from 'sonner'
 import { setJwt, getJwt } from '@/lib/api'
 import { Button } from '@/components/ui/button'
@@ -25,6 +26,7 @@ export default function Parametres() {
     const [jwt, setJwtLocal] = useState(getJwt() || '')
     const [showJwt, setShowJwt] = useState(false)
     const [showApiKey, setShowApiKey] = useState(false)
+    const navigate = useNavigate()
 
     const expiration = jwt ? getJwtExpiration(jwt) : null
 
@@ -38,6 +40,14 @@ export default function Parametres() {
         setJwt(null)
         setJwtLocal('')
         toast.success('JWT supprimé')
+    }
+
+    const handleLogout = () => {
+        if (!confirm('Se déconnecter ?')) return
+        setJwt(null)
+        setJwtLocal('')
+        toast.success('Déconnecté')
+        navigate('/login')
     }
 
     const handleCopyApiKey = async () => {
@@ -107,6 +117,10 @@ export default function Parametres() {
                             Supprimer le JWT
                         </Button>
                     )}
+                    <Button onClick={handleLogout} variant="outline" size="sm">
+                        <LogOut className="w-4 h-4 mr-1.5" />
+                        Se déconnecter
+                    </Button>
                 </div>
 
                 <p className="text-xs text-gray-500">

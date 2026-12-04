@@ -21,6 +21,7 @@ from app.db import check_db
 
 # Routers
 from app.routers import (
+    auth,
     carto,
     fichiers,
     ingestion,
@@ -122,6 +123,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router, prefix="/v1")
 
 # =====================================================================
 # Exception handlers RFC 7807

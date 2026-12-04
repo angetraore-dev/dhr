@@ -21,7 +21,7 @@ dependencies = [
     "alembic>=1.13,<1.14",
 
     # --- Validation / config ---
-    "pydantic>=2.9,<2.10",
+    "pydantic[email]>=2.9,<2.10",
     "pydantic-settings>=2.6,<2.7",
     "python-dotenv>=1.0,<1.1",
 
@@ -47,6 +47,7 @@ dev = [
     "ruff>=0.7,<0.8",
     "mypy>=1.13,<1.14",
     "types-passlib",
+    "pwdlib[argon2]>=0.2.1,<0.3"
 ]
 
 [build-system]

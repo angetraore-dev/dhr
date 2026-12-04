@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { FileText, Map, List, Activity, Settings } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getJwt } from '@/lib/api'
 
 import Fichiers from '@/pages/Fichiers'
 import Mapping from '@/pages/Mapping'
@@ -10,6 +11,7 @@ import Carte from '@/pages/Carte'
 import Liste from '@/pages/Liste'
 import Qualite from '@/pages/Qualite'
 import Parametres from '@/pages/Parametres'
+import Login from '@/pages/Login'
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -34,18 +36,16 @@ function Layout({ children }: { children: React.ReactNode }) {
 
     return (
         <div className="min-h-screen flex flex-col">
-            {/* Header */}
             <header className="border-b bg-white px-6 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <h1 className="text-lg font-bold text-gray-900">DHR</h1>
                     <span className="text-xs text-gray-500">
-            Centralisation des ouvrages hydrauliques ruraux
-          </span>
+                        Centralisation des ouvrages hydrauliques ruraux
+                    </span>
                 </div>
             </header>
 
             <div className="flex flex-1">
-                {/* Sidebar */}
                 <aside className="w-56 border-r bg-gray-50 p-4">
                     <nav className="space-y-1">
                         {NAV.map(({ path, label, icon: Icon }) => {
@@ -69,28 +69,88 @@ function Layout({ children }: { children: React.ReactNode }) {
                     </nav>
                 </aside>
 
-                {/* Main */}
                 <main className="flex-1 p-6">{children}</main>
             </div>
         </div>
     )
 }
 
+// --- Protection des routes ---
+function ProtectedLayout({ children }: { children: React.ReactNode }) {
+    const jwt = getJwt()
+    const location = useLocation()
+    if (!jwt) {
+        return <Navigate to="/login" state={{ from: location }} replace />
+    }
+    return <Layout>{children}</Layout>
+}
+
 export default function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <BrowserRouter>
-                <Layout>
-                    <Routes>
-                        <Route path="/" element={<Navigate to="/fichiers" replace />} />
-                        <Route path="/fichiers" element={<Fichiers />} />
-                        <Route path="/fichiers/:id/mapping" element={<Mapping />} />
-                        <Route path="/carte" element={<Carte />} />
-                        <Route path="/liste" element={<Liste />} />
-                        <Route path="/qualite" element={<Qualite />} />
-                        <Route path="/parametres" element={<Parametres />} />
-                    </Routes>
-                </Layout>
+                <Routes>
+                    {/* Route publique (hors layout) */}
+                    <Route path="/login" element={<Login />} />
+
+                    {/* Routes protégées (dans le layout) */}
+                    <Route
+                        path="/"
+                        element={
+                            <ProtectedLayout>
+                                <Navigate to="/fichiers" replace />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/fichiers"
+                        element={
+                            <ProtectedLayout>
+                                <Fichiers />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/fichiers/:id/mapping"
+                        element={
+                            <ProtectedLayout>
+                                <Mapping />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/carte"
+                        element={
+                            <ProtectedLayout>
+                                <Carte />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/liste"
+                        element={
+                            <ProtectedLayout>
+                                <Liste />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/qualite"
+                        element={
+                            <ProtectedLayout>
+                                <Qualite />
+                            </ProtectedLayout>
+                        }
+                    />
+                    <Route
+                        path="/parametres"
+                        element={
+                            <ProtectedLayout>
+                                <Parametres />
+                            </ProtectedLayout>
+                        }
+                    />
+                </Routes>
                 <Toaster position="top-right" richColors />
             </BrowserRouter>
         </QueryClientProvider>

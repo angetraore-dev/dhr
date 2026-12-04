@@ -10,8 +10,11 @@ from datetime import UTC, datetime, timedelta
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
+from pwdlib import PasswordHash
 
 from app.config import get_settings
+
+password_hash = PasswordHash.recommended()
 
 logger = logging.getLogger("dhr.auth")
 
@@ -121,3 +124,15 @@ async def require_role(role: str):
         return user
 
     return _checker
+
+# --- Hachage de mot de passe (pour l'authentification en base) ---
+
+def hash_password(password: str) -> str:
+    """Hash un mot de passe avec bcrypt."""
+    return password_hash.hash(password)
+
+
+def verify_password(plain: str, hashed: str) -> bool:
+    """Vérifie un mot de passe en clair contre un hash bcrypt."""
+    return password_hash.verify(plain, hashed)
+
