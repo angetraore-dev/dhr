@@ -125,7 +125,9 @@ async def require_role(role: str):
 
     return _checker
 
+
 # --- Hachage de mot de passe (pour l'authentification en base) ---
+
 
 def hash_password(password: str) -> str:
     """Hash un mot de passe avec bcrypt."""
@@ -135,4 +137,3 @@ def hash_password(password: str) -> str:
 def verify_password(plain: str, hashed: str) -> bool:
     """Vérifie un mot de passe en clair contre un hash bcrypt."""
     return password_hash.verify(plain, hashed)
-

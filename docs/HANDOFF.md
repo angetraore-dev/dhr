@@ -155,7 +155,7 @@
 | **D9** | **`GET /ouvrages` expose `region`/`departement`/`sous_prefecture**` | **Nécessaire pour `Liste.tsx**` | ✅ |
 | **D10** | **`Liste.tsx` affiche 4 niveaux géo (région → département → sous-préfecture → localité)** | **Demande client** | ✅ |
 
-### 4.3 CI (`.github/workflows/ci.yml`)
+### 4.3 CI (`../.github/workflows/CI.yml`)
 
 * Job `backend` : utilise `pyproject.toml` (`pip install -e ".[dev]"`) à la place de `requirements.txt`, lance `ruff check .`, `ruff format --check .`, `mypy app/services app/models`, les migrations Alembic et `pytest` avec couverture.
 * Job `frontend` : exécute `npm ci` et `npm run build` (`tsc -b && vite build`), sans les scripts `lint` et `test` non installés dans le projet.
@@ -277,5 +277,5 @@ docker compose logs -f frontend
 | `frontend/src/pages/Qualite.tsx` | Imports inutilisés retirés, build TS OK, affichage `message_qualite` |
 | `frontend/src/pages/Liste.tsx` | 4 niveaux géo, export, modale détail |
 | `frontend/src/pages/Carte.tsx` & `MapView.tsx` | Sous-modes, sélecteur `id_run`, palette qualité, popups |
-| `.github/workflows/ci.yml` | Dépendances backend via `pyproject.toml` (`pip install -e ".[dev]"`) et build frontend via `npm run build` |
+| `../.github/workflows/CI.yml` | Dépendances backend via `pyproject.toml` (`pip install -e ".[dev]"`) et build frontend via `npm run build` |
 | `backend/app/**` | `ruff check` OK et `ruff format` appliqué sur `app/` |

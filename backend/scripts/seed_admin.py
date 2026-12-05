@@ -1,4 +1,5 @@
 """Crée un utilisateur admin par défaut si la table est vide."""
+
 import sys
 
 sys.path.insert(0, "/app")
@@ -25,6 +26,6 @@ def main():
     finally:
         db.close()
 
+
 if __name__ == "__main__":
     main()
-

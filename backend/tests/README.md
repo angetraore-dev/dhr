@@ -225,7 +225,7 @@ Utile quand on veut itérer rapidement sur les tests unitaires.
 
 ## 8. CI GitHub Actions
 
-La CI (`.github/workflows/ci.yml`) exécute automatiquement :
+La CI (`../../.github/workflows/CI.yml`) exécute automatiquement :
 
 1. **Lint** : `ruff check .`
 2. **Format** : `ruff format --check .`
