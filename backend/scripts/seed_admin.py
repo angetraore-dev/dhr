@@ -1,9 +1,11 @@
 """Crée un utilisateur admin par défaut si la table est vide."""
 import sys
+
 sys.path.insert(0, "/app")
+from app.auth import hash_password
 from app.db import SessionLocal
 from app.models import Utilisateur
-from app.auth import hash_password
+
 
 def main():
     db = SessionLocal()
@@ -17,9 +19,9 @@ def main():
             )
             db.add(admin)
             db.commit()
-            print("✅ Utilisateur admin créé : admin@dhr.ci / admin123")
+            print("Utilisateur admin créé : admin@dhr.ci / admin123")
         else:
-            print("ℹ️ La table utilisateur n'est pas vide, rien à faire.")
+            print("La table utilisateur n'est pas vide, rien à faire.")
     finally:
         db.close()
 
