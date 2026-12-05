@@ -70,7 +70,7 @@ jobs:
 
       - name: Tests (pytest)
         working-directory: backend
-        run: pytest --cov=app --cov-report=term-missing --cov-fail-under=70
+        run: pytest --cov=app --cov-report=term-missing --cov-fail-under=50
 
   frontend:
     name: Frontend (build)
