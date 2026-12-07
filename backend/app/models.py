@@ -648,3 +648,32 @@ class OuvrageProjet(Base):
 
     ouvrage: Mapped[Ouvrage] = relationship(back_populates="financements")
     projet: Mapped[ProjetFinancement] = relationship(back_populates="ouvrages")
+
+
+###############################################################################
+# Authentication
+###############################################################################
+
+
+class Utilisateur(Base):
+    """Utilisateur de l'application (MVP : email + mot de passe hashé)."""
+
+    __tablename__ = "utilisateur"
+
+    id_utilisateur: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    mot_de_passe_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default=text("'ingesteur'")
+    )
+    actif: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    __table_args__ = (
+        CheckConstraint("role IN ('admin','ingesteur')", name="utilisateur_role_check"),
+    )

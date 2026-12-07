@@ -507,4 +507,15 @@ export const api = {
         const date = new Date().toISOString().slice(0, 10)
         triggerBlobDownload(blob, `ouvrages_${date}.${format}`)
     },
+
+    // ----- Auth -----
+    login: (email: string, password: string) =>
+        request<{ access_token: string; token_type: string; role: string }>(
+            '/login',
+            {
+                method: 'POST',
+                auth: 'none',
+                body: JSON.stringify({ email, password }),
+            },
+        ),
 }
