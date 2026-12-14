@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { api, setJwt } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Navbar } from '@/components/Navbar'
 
 export default function Login() {
     const [email, setEmail] = useState('')
@@ -30,48 +31,51 @@ export default function Login() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <form
-                onSubmit={handleSubmit}
-                className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm space-y-4"
-            >
-                <h2 className="text-2xl font-bold text-center text-gray-900">
-                    Connexion DHR
-                </h2>
-                <p className="text-sm text-gray-500 text-center">
-                    Accédez à la plateforme de centralisation
-                </p>
+        <div className="min-h-screen bg-gray-50">
+            <Navbar showLogin={false} />
+            <div className="flex items-center justify-center py-16">
+                <form
+                    onSubmit={handleSubmit}
+                    className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm space-y-4"
+                >
+                    <h2 className="text-2xl font-bold text-center text-gray-900">
+                        Connexion
+                    </h2>
+                    <p className="text-sm text-gray-500 text-center">
+                        Accédez à la plateforme de centralisation
+                    </p>
 
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Email
-                    </label>
-                    <Input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="admin@dhr.ci"
-                        required
-                    />
-                </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Email
+                        </label>
+                        <Input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="admin@dhr.ci"
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Mot de passe
-                    </label>
-                    <Input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        required
-                    />
-                </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Mot de passe
+                        </label>
+                        <Input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                            required
+                        />
+                    </div>
 
-                <Button type="submit" className="w-full" disabled={loading}>
-                    {loading ? 'Connexion...' : 'Se connecter'}
-                </Button>
-            </form>
+                    <Button type="submit" className="w-full" disabled={loading}>
+                        {loading ? 'Connexion...' : 'Se connecter'}
+                    </Button>
+                </form>
+            </div>
         </div>
     )
 }
