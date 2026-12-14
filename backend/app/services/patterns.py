@@ -21,7 +21,7 @@ COLUMN_PATTERNS: dict[str, list[re.Pattern]] = {
         re.compile(r"^r[ée]gion$", re.I),
         re.compile(r"q1\.2\.\s*r[ée]gion", re.I),
     ],
-    "departement_brute": [
+    "departement_brut": [
         re.compile(r"^d[ée]partement$", re.I),
         re.compile(r"q1\.3\.\s*d[ée]partement", re.I),
     ],

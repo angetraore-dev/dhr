@@ -434,7 +434,7 @@ def ingerer_feuille(
                 district_brut=ligne.get("district_brut"),
                 region_brute=ligne.get("region_brute"),
                 # I1 : departement_brut (pas departement_brute)
-                departement_brut=ligne.get("departement_brute"),
+                departement_brut=ligne.get("departement_brut"),
                 sous_prefecture_brute=ligne.get("sous_prefecture_brute"),
                 localite_brute=ligne.get("localite_brute"),
                 type_localite_brut=ligne.get("type_localite_brut"),
