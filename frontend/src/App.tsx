@@ -12,6 +12,7 @@ import Liste from '@/pages/Liste'
 import Qualite from '@/pages/Qualite'
 import Parametres from '@/pages/Parametres'
 import Login from '@/pages/Login'
+import Landing from "@/pages/Landing.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -91,6 +92,8 @@ export default function App() {
             <BrowserRouter>
                 <Routes>
                     {/* Route publique (hors layout) */}
+                    <Route path="/" element={<Landing />} />
+
                     <Route path="/login" element={<Login />} />
 
                     {/* Routes protégées (dans le layout) */}
